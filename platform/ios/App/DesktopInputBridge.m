@@ -41,7 +41,11 @@ static void Key(HZDesktopState *s, UIKey *key, BOOL down, BOOL repeat) {
     if (s.keys[@224] || s.keys[@228]) flags |= UIKeyModifierControl;
     if (s.keys[@226] || s.keys[@230]) flags |= UIKeyModifierAlternate;
     if (s.keys[@227] || s.keys[@231]) flags |= UIKeyModifierCommand;
-    Send(s, 0, (uint32_t)key.keyCode, 0, 0, key.characters,
+    // Shortcut matching needs the letter, even if UIKit supplies a control
+    // character for Ctrl+C, Ctrl+V, etc. The Rust side suppresses shortcut text.
+    NSString *characters = (flags & (UIKeyModifierControl | UIKeyModifierCommand))
+        ? key.charactersIgnoringModifiers : key.characters;
+    Send(s, 0, (uint32_t)key.keyCode, 0, 0, characters,
          (uint32_t)flags, down, repeat);
 }
 
