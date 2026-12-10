@@ -393,3 +393,14 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FO
 OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+
+## iMC: winit 0.30.13 iPad input adapter
+
+`third_party/winit` vendors winit 0.30.13 (upstream revision
+`e9809ef54b18499bb4f2cac945719ecc2a61061b`), licensed under Apache-2.0.
+See `third_party/winit/LICENSE` for the upstream notice. This copy adds an
+app-specific iOS backend adapter in `src/platform_impl/ios/desktop_input.rs`,
+physical UIKit key presses, pointer-lock preference, and first-responder handling.
+The adapter links to `platform/ios/App/DesktopInputBridge.m`; it is not a generic
+standalone iOS winit distribution. Other operating-system backends are unmodified.

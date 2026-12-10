@@ -11,7 +11,7 @@ settings:
     CODE_SIGNING_REQUIRED: "NO"
     CODE_SIGN_IDENTITY: ""
     ENABLE_BITCODE: "NO"
-    TARGETED_DEVICE_FAMILY: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
     SWIFT_VERSION: "5.0"
 targets:
   Horizon:
@@ -49,6 +49,7 @@ targets:
         UIStatusBarHidden: true
         UIViewControllerBasedStatusBarAppearance: false
         UIRequiresFullScreen: true
+        UIApplicationSupportsIndirectInputEvents: true
         # The launcher is portrait; the game window asks for landscape only (horizon-client-input window.rs).
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

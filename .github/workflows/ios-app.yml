@@ -4,8 +4,8 @@ name: iOS app
 # reports what it is (size, linked frameworks, entitlements). Nothing here signs the app.
 on:
   push:
-    branches: [main]
-    paths: ["horizon/crates/**", "horizon/platform/**", "horizon/Cargo.*", "platform/**", "tools/check_stack_budget.py", ".github/workflows/ios-app.yml"]
+    branches: [main, feature/ipad-mouse-keyboard]
+    paths: ["horizon/third_party/**", "horizon/crates/**", "horizon/platform/**", "horizon/Cargo.*", "platform/**", "tools/check_stack_budget.py", ".github/workflows/ios-app.yml"]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
@@ -52,7 +52,13 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
           SDK=$(xcrun --sdk iphoneos --show-sdk-version | cut -d. -f1)
-          if [ "$SDK" -lt 26 ]; then echo "The iOS SDK is $SDK; the launcher's system Liquid Glass needs 26."; exit 1; fi
+          if [ "$SDK" -ne 26 ]; then echo "Use iOS SDK 26; SDK 27 needs a lifecycle migration before this app can launch."; exit 1; fi
+      - name: Check the native keyboard and mouse bridge
+        run: |
+          xcrun --sdk iphoneos clang -fsyntax-only -fobjc-arc -fblocks \
+            -target arm64-apple-ios16.0 \
+            -isysroot "$(xcrun --sdk iphoneos --show-sdk-path)" \
+            -Wall -Wextra -Wno-unused-parameter platform/ios/App/DesktopInputBridge.m
       - name: Tools
         run: |
           rustup toolchain install stable --profile minimal
