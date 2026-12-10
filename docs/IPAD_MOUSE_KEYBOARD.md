@@ -1,6 +1,6 @@
 # Mouse y teclado para iPad — versión experimental
 
-Preparado para Dani: iPadOS 27, mouse y teclado externos separados.
+Versión experimental para iPad con mouse y teclado externos.
 Base exacta: `073f7b287d71a9af3e3d3339539a88587c811df2` de Hocine123321/iMC-Horizon.
 
 ## Qué implementa
@@ -34,10 +34,17 @@ Horizon en PC. No simula botones táctiles ni añade un servidor de control.
 - `horizon/tools/check_public_tree.py`: pasó.
 - `horizon/tools/check_layers.py`: falla porque `horizon-ios-bridge` no tiene
   una capa asignada en la configuración original; este cambio no añade ese crate.
-- **No se ha compilado ni enlazado la app completa con Xcode.**
-- **No se ha generado un IPA ni probado un iPad.** El puente Objective-C tiene
-  una comprobación de sintaxis al principio del workflow para detectar errores
-  antes de gastar tiempo compilando Rust.
+- Comprobación nativa Objective-C con SDK 26: pasó.
+- Compilación y enlace de la app completa con Xcode: pasó.
+- Presupuesto de pila de arranque: pasó en ambas compilaciones.
+- IPA final generado y descargado desde [GitHub Actions, ejecución 2](https://github.com/Serchpotato/iMC-Horizon/actions/runs/48471891433).
+- Integridad ZIP, arquitectura ARM64, destino iPhone/iPad y commit `dedc994`: comprobados.
+- **La prueba funcional en un iPad sigue pendiente.**
+
+El IPA final se compiló desde `dedc994e6e71c37e53bf7e40009ac80ce54fc2e7`.
+Su SHA-256 es `13b7a10f0c4ee37499f2b7ede35f00494482a005c11d95088a0ff2605741c986`
+y mide 49.811.305 bytes. Es un archivo sin firmar.
+La documentación posterior no cambia ese binario.
 
 Lo anterior no certifica soporte completo funcionando. Falta comprobar en el
 dispositivo el bloqueo de puntero de esta app con ciclo de vida antiguo, los
@@ -56,7 +63,7 @@ python3 tools/check_desktop_input.py
 ## Compilar en un Mac
 
 Necesitas Xcode 26 seleccionado, sus herramientas de línea de comandos, Rust,
-XcodeGen, Python 3 y Git. Se usa **SDK 26 aunque el iPad ejecute iPadOS 27**:
+XcodeGen, Python 3 y Git. Se usa **SDK 26**:
 el repositorio documenta un fallo de arranque con su ciclo de vida al usar SDK 27.
 
 En la carpeta del repositorio modificado:
@@ -82,7 +89,8 @@ Después firma e instala el IPA con tu método habitual.
 
 No se requieren certificados de Apple para este build sin firma. El workflow
 original publica releases en pushes a main; ejecutar manualmente una rama solo
-produce el artefacto. No se ha conectado una cuenta ni subido nada desde aquí.
+produce el artefacto. Los cambios se subieron a la rama `feature/ipad-mouse-keyboard` de
+`Serchpotato/iMC-Horizon`; ambas ejecuciones de compilación terminaron bien.
 
 ## Prueba en iPad (pendiente)
 
